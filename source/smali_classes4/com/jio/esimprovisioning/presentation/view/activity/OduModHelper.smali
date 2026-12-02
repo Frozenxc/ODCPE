@@ -20,7 +20,7 @@
 
 .field private static final MAIN:Landroid/os/Handler;
 
-.field private static final MODEL:Ljava/lang/String; = "OD503"
+.field private static final MODEL:Ljava/lang/String; = "JODU52140"
 
 .field private static final P12_PASS:Ljava/lang/String; = "Shyam2.Maheshwari080525#$"
 
@@ -584,7 +584,7 @@
 
     .line 497
     :try_start_0
-    const-string v1, "{\"usr\":\"Admin\",\"pwd\":\"Jiocentrum\",\"model\":\"OD503\"}"
+    const-string v1, "{\"usr\":\"Admin\",\"pwd\":\"Jiocentrum\",\"model\":\"JODU52140\"}"
 
     .line 499
     const-string v2, "POST"
@@ -720,166 +720,95 @@
 .method private static cookieOf(Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper$ApiResp;)Ljava/lang/String;
     .locals 6
 
-    .line 468
     iget-object v0, p0, Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper$ApiResp;->headers:Ljava/util/Map;
 
-    const/4 v1, 0x0
+    if-nez v0, :cond_null
 
-    if-nez v0, :cond_0
+    new-instance v1, Ljava/lang/StringBuilder;
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    return-object v1
+    invoke-interface {v0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+    move-result-object v0
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+    move-result-object v0
 
-    .line 471
-    :cond_0
-    iget-object p0, p0, Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper$ApiResp;->headers:Ljava/util/Map;
-
-    invoke-interface {p0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
-
-    move-result-object p0
-
-    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
-
-    move-result-object p0
-
-    :cond_1
     :goto_0
-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_5
-
-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Ljava/util/Map$Entry;
-
-    .line 472
-    invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_1
-
-    .line 473
-    invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/lang/String;
-
-    const-string v3, "set-cookie"
-
-    invoke-virtual {v3, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_1
-
-    .line 474
-    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
-
-    move-result-object v2
-
-    if-nez v2, :cond_2
-
-    goto :goto_0
-
-    .line 477
-    :cond_2
-    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Ljava/util/List;
-
-    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v0
-
-    :cond_3
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-
     move-result v2
-
-    if-eqz v2, :cond_1
+    if-eqz v2, :goto_done
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object v2
+    check-cast v2, Ljava/util/Map$Entry;
 
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+    move-result-object v3
+    check-cast v3, Ljava/lang/String;
+    if-nez v3, :goto_0
+
+    const-string v4, "set-cookie"
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    move-result v3
+    if-nez v3, :goto_0
+
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    move-result-object v2
+    check-cast v2, Ljava/util/List;
+    if-nez v2, :goto_0
+
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
     move-result-object v2
 
-    check-cast v2, Ljava/lang/String;
+    :goto_1
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+    move-result v3
+    if-eqz v3, :goto_0
 
-    if-eqz v2, :cond_3
-
-    .line 478
-    const-string v3, "QSESSIONID="
-
-    invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v4
-
-    if-eqz v4, :cond_3
-
-    .line 479
-    invoke-virtual {v2, v3}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
-
-    move-result v4
-
-    add-int/lit8 v4, v4, 0xb
-
-    .line 480
-    invoke-virtual {v2, v4}, Ljava/lang/String;->substring(I)Ljava/lang/String;
-
-    move-result-object v2
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object v3
+    check-cast v3, Ljava/lang/String;
+    if-nez v3, :goto_1
 
     const/16 v4, 0x3b
-
-    .line 481
-    invoke-virtual {v2, v4}, Ljava/lang/String;->indexOf(I)I
-
+    invoke-virtual {v3, v4}, Ljava/lang/String;->indexOf(I)I
+    move-result v4
+    if-ltz v4, :cond_cut
+    invoke-virtual {v3}, Ljava/lang/String;->length()I
     move-result v4
 
-    if-ltz v4, :cond_4
-
+    :cond_cut
     const/4 v5, 0x0
+    invoke-virtual {v3, v5, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    move-result-object v3
+    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+    move-result-object v3
 
-    .line 483
-    invoke-virtual {v2, v5, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v2
-
-    .line 485
-    :cond_4
-    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v2
-
-    .line 486
-    invoke-virtual {v2}, Ljava/lang/String;->length()I
-
+    const-string v4, "="
+    invoke-virtual {v3, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
     move-result v4
+    if-nez v4, :goto_1
 
-    if-lez v4, :cond_3
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v3, "; "
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    goto :goto_1
 
-    .line 487
-    new-instance p0, Ljava/lang/StringBuilder;
+    :goto_done
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v0
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+    move-result-object v0
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+    move-result v1
+    if-eqz v1, :cond_ret
+    const/4 v0, 0x0
 
-    invoke-direct {p0, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    :cond_ret
+    return-object v0
 
-    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_5
-    return-object v1
+    :cond_null
+    const/4 v0, 0x0
+    return-object v0
 .end method
 
 .method private static currentIp(Landroid/app/Activity;)Ljava/lang/String;
