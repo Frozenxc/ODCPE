@@ -152,9 +152,35 @@
     move-result-object v3
 
     .line 253
+    move-object v10, v1
+
+    move-object v11, v2
+
     invoke-static {v1, v2}, Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper;->access$200(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Boolean;
 
     move-result-object v1
+
+    if-eqz v1, :enable_fallback_a
+
+    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v2
+
+    if-nez v2, :enable_fallback_done_a
+
+    :enable_fallback_a
+    invoke-static {v10, v11}, Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper;->enableOverEth(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :enable_fallback_done_a
+
+    invoke-static {v10, v11}, Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper;->access$200(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Boolean;
+
+    move-result-object v1
+
+    :enable_fallback_done_a
+    const-string v10, "Enable failed"
 
     if-eqz v1, :cond_3
 
@@ -248,9 +274,35 @@
     move-result-object v3
 
     .line 270
+    move-object v10, v1
+
+    move-object v11, v2
+
     invoke-static {v1, v2}, Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper;->access$200(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Boolean;
 
     move-result-object v1
+
+    if-eqz v1, :enable_fallback_b
+
+    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v2
+
+    if-nez v2, :enable_fallback_done_b
+
+    :enable_fallback_b
+    invoke-static {v10, v11}, Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper;->enableOverEth(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :enable_fallback_done_b
+
+    invoke-static {v10, v11}, Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper;->access$200(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Boolean;
+
+    move-result-object v1
+
+    :enable_fallback_done_b
+    const-string v10, "Enable failed"
 
     if-eqz v1, :cond_7
 

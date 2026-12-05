@@ -67,9 +67,9 @@
 
     sput-object v0, Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper;->HOST_VERIFY_ALL:Ljavax/net/ssl/HostnameVerifier;
 
-    const/16 v0, 0x115b
+    const/16 v0, 0x1bb
 
-    const/16 v1, 0x1bb
+    const/16 v1, 0x115b
 
     .line 323
     filled-new-array {v0, v1}, [I
@@ -234,8 +234,24 @@
     .line 400
     new-instance v8, Ljava/lang/StringBuilder;
 
+    const-string v9, "jiooscc/"
+
+    move-object/from16 v15, p2
+
+    invoke-virtual {v15, v9}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v9
+
+    if-eqz v9, :api_app_prefix
+
+    const-string v9, "/"
+
+    goto :api_prefix_ready
+
+    :api_app_prefix
     const-string v9, "/cgi-bin/app/"
 
+    :api_prefix_ready
     invoke-direct {v8, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     move-object/from16 v9, p2
@@ -329,6 +345,29 @@
     .line 435
     :cond_0
     invoke-virtual {v7}, Ljava/net/HttpURLConnection;->disconnect()V
+
+    const/16 v15, 0xc8
+
+    if-lt v13, v15, :api_jiooscc_retry
+
+    const/16 v15, 0x12c
+
+    if-lt v13, v15, :goto_6
+
+    :api_jiooscc_retry
+    move-object/from16 v16, v14
+
+    move-object/from16 v15, p2
+
+    const-string v14, "jiooscc/"
+
+    invoke-virtual {v15, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v14
+
+    if-nez v14, :goto_9
+
+    move-object/from16 v14, v16
 
     goto/16 :goto_6
 
@@ -1141,6 +1180,7 @@
 
     const-string v1, "https://"
 
+
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1157,12 +1197,6 @@
 
     move-result-object p0
 
-    const-string p1, "/cgi-bin/app/"
-
-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
     invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p0
@@ -1175,12 +1209,18 @@
 .end method
 
 .method private static open(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/net/HttpURLConnection;
-    .locals 5
+    .locals 6
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
+
+    const-string v0, "/jiooscc/api/EnableWebGUIOverEthPort"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v5
 
     .line 332
     new-instance v0, Ljava/net/URL;
@@ -1307,6 +1347,16 @@
     .line 352
     const-string p1, "Content-Type"
 
+    if-eqz v5, :open_json_content_type
+
+    const-string p4, "application/x-www-form-urlencoded"
+
+    goto :open_content_type_ready
+
+    :open_json_content_type
+    const-string p4, "application/json"
+
+    :open_content_type_ready
     invoke-virtual {p0, p1, p4}, Ljavax/net/ssl/HttpsURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 353
@@ -1334,6 +1384,81 @@
 
     :cond_2
     return-object p0
+.end method
+
+.method private static enableOverEth(Ljava/lang/String;Ljava/lang/String;)Z
+    .locals 4
+
+    const-string v0, "POST"
+
+    const-string v1, "jiooscc/api/EnableWebGUIOverEthPort"
+
+    const-string v2, "enable=1"
+
+    invoke-static {p0, v0, v1, p1, v2}, Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper;->api(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper$ApiResp;
+
+    move-result-object v0
+
+    iget v1, v0, Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper$ApiResp;->code:I
+
+    const/16 v2, 0xc8
+
+    if-lt v1, v2, :enable_eth_fail
+
+    const/16 v2, 0x12c
+
+    if-lt v1, v2, :enable_eth_body
+
+    :enable_eth_fail
+    const/4 v0, 0x0
+
+    return v0
+
+    :enable_eth_body
+    iget-object v1, v0, Lcom/jio/esimprovisioning/presentation/view/activity/OduModHelper$ApiResp;->body:Ljava/lang/String;
+
+    if-eqz v1, :enable_eth_fail
+
+    const-string v2, "SUCCESS"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :enable_eth_success
+
+    const-string v2, "\"result\":true"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :enable_eth_success
+
+    const-string v2, "\"result\": true"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :enable_eth_success
+
+    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "true"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    return v0
+
+    :enable_eth_success
+    const/4 v0, 0x1
+
+    return v0
 .end method
 
 .method private static post(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
